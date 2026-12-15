@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2026 BPW 정기총회 · 송년의 밤</title>
+<meta name="description" content="30초 그림대결 · 행운권 추첨 · 송년 퀴즈까지 다 함께 즐겨보세요!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 BPW 정기총회 · 송년의 밤">
+<meta property="og:description" content="30초 그림대결 · 행운권 추첨 · 송년 퀴즈까지 다 함께 즐겨보세요!">
+<meta property="og:image" content="https://nfoot2001-create.github.io/bpw-2026/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://nfoot2001-create.github.io/bpw-2026/">
+<style>
+  :root {
+    --bg: #FDF8F5;
+    --surface: #FFFFFF;
+    --surface-2: #FAF3EE;
+    --border: #EADFD7;
+    --text: #241418;
+    --text-muted: #6E585D;
+    --accent: #9F1239;
+    --accent-soft: #FFE4E6;
+    --gold: #D97706;
+    --gold-soft: #FEF3C7;
+    --shadow: 0 6px 20px rgba(159, 18, 57, 0.08);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #160C10;
+      --surface: #221319;
+      --surface-2: #2D1921;
+      --border: #4A2835;
+      --text: #FFF1F2;
+      --text-muted: #FDA4AF;
+      --accent: #FB7185;
+      --accent-soft: rgba(251, 113, 133, 0.16);
+      --gold: #FBBF24;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.45;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .app-shell {
+    max-width: 920px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-header {
+    background: linear-gradient(135deg, #881337 0%, #BE123C 55%, #D97706 100%);
+    color: #fff;
+    padding: 18px 16px 14px;
+    text-align: center;
+  }
+
+  .hero-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0.9;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-title {
+    font-family: 'Do Hyeon', 'Jua', sans-serif;
+    font-size: 24px;
+    margin: 4px 0 2px;
+  }
+
+  .hero-place {
+    font-size: 12.5px;
+    opacity: 0.9;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 14px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex: 1 0 auto;
+    min-width: 108px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .nav-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(159, 18, 57, 0.25);
+  }
+
+  .card {
+    margin: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .sec-title {
+    font-family: 'Do Hyeon', 'Jua', sans-serif;
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+
+  .sec-sub {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 0 0 12px;
+  }
+
+  /* Drawing Game */
+  .topic-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .topic-name {
+    font-weight: 800;
+    font-size: 15.5px;
+  }
+
+  .timer-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 16px;
+    background: var(--surface);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .canvas-wrap {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFFFFF;
+    touch-action: none;
+    position: relative;
+  }
+
+  canvas#drawPad {
+    display: block;
+    width: 100%;
+    height: 300px;
+    cursor: crosshair;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  .color-dots {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    border: 2.5px solid transparent;
+    cursor: pointer;
+  }
+
+  .color-dot.active {
+    border-color: var(--text);
+    transform: scale(1.12);
+  }
+
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 6px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .name-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .primary-btn {
+    width: 100%;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .secondary-btn {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+
+  .judge-box {
+    margin-top: 12px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .judge-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  /* Lucky Draw */
+  .draw-stage {
+    background: var(--surface-2);
+    border: 2px dashed var(--gold);
+    border-radius: 18px;
+    padding: 26px 16px;
+    text-align: center;
+    margin: 12px 0;
+  }
+
+  .draw-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  .history-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .num-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    background: var(--gold-soft);
+    color: var(--text);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  /* Quiz */
+  .quiz-opt {
+    width: 100%;
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+
+  .quiz-opt.correct {
+    border-color: #16A34A;
+    background: #DCFCE7;
+    color: #14532D;
+  }
+
+  .quiz-opt.wrong {
+    border-color: #DC2626;
+    background: #FEE2E2;
+    color: #7F1D1D;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="hero-header">
+    <div class="hero-sub">2026. 12. 17(목) · 팔팔순두부 2층</div>
+    <h1 class="hero-title">✨ BPW 정기총회 · 송년의 밤 ✨</h1>
+    <div class="hero-place">다 함께 즐기는 그림 대결 · 행운권 추첨 · 송년 퀴즈</div>
+  </header>
+
+  <nav class="nav-tabs">
+    <button type="button" class="nav-tab active" data-tab="draw" onclick="switchTab('draw')">🎨 30초 그림대결</button>
+    <button type="button" class="nav-tab" data-tab="lucky" onclick="switchTab('lucky')">🎰 행운권 추첨</button>
+    <button type="button" class="nav-tab" data-tab="quiz" onclick="switchTab('quiz')">🧠 송년 퀴즈</button>
+  </nav>
+
+  <main id="mainContent"></main>
+</div>
+
+<script>
+const TOPICS = [
+  "🎅 산타클로스 얼굴 그리기",
+  "👩 옆자리 회원님 얼굴 그리기",
+  "⛄ 모자 쓴 눈사람 그리기",
+  "🎁 올해 가장 받고 싶은 선물",
+  "🌸 2027년 나의 새해 소망"
+];
+
+const COLORS = ["#111827", "#DC2626", "#2563EB", "#16A34A", "#D97706", "#9333EA"];
+
+const QUIZ_DATA = [
+  { q: "1. BPW는 '전문직여성(Business and Professional Women)'의 약자이다.", opts: ["O (맞다)", "X (아니다)"], ans: 0, exp: "맞습니다! 1930년 창립된 세계적인 전문직 여성 단체입니다." },
+  { q: "2. 오늘 우리 BPW 송년회가 열리는 이곳 식당 이름은?", opts: ["팔팔순두부 2층", "구구순두부 1층", "백년해로 한정식"], ans: 0, exp: "오늘 맛있는 식사와 함께하는 팔팔순두부 2층입니다!" },
+  { q: "3. 2027년 새해의 띠(육십갑자)는 무엇일까요?", opts: ["병오년(말띠)", "정미년(양띠)", "무신년(원숭이띠)"], ans: 1, exp: "2027년은 붉은 양의 해, 정미년(丁未年)입니다!" },
+  { q: "4. 스마트폰에서 긴 글을 요약하거나 이미지를 만들어 주는 기술을 무엇이라 부를까요?", opts: ["생성형 AI", "블루투스", "와이파이"], ans: 0, exp: "챗GPT·제미나이·클로드 같은 생성형 AI입니다." },
+  { q: "5. 연말 모임에서 건배사로 '당나귀'를 외치면 무슨 뜻일까요?", opts: ["당신과 나의 귀한 만남을 위하여", "당장 나가서 귀가하자", "당당하게 나답게 귀하게"], ans: 0, exp: "'당신과 나의 귀한 만남을 위하여!' 오늘 딱 어울리는 건배사죠!" }
+];
+
+let state = {
+  tab: "draw",
+  topicIdx: 0,
+  color: COLORS[0],
+  eraser: false,
+  strokes: 0,
+  timerSec: 30,
+  timerOn: false,
+  timerId: null,
+  judgeResult: null,
+  artistName: "",
+  // Lucky draw
+  maxPeople: 53,
+  drawn: [],
+  currentDraw: "--",
+  rolling: false,
+  // Quiz
+  qIdx: 0,
+  qPicked: null,
+  qScore: 0,
+  qDone: false
+};
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  render();
+}
+
+function render() {
+  const main = document.getElementById("mainContent");
+  if (state.tab === "draw") {
+    renderDraw(main);
+  } else if (state.tab === "lucky") {
+    renderLucky(main);
+  } else {
+    renderQuiz(main);
+  }
+}
+
+/* --- TAB 1: DRAWING --- */
+function renderDraw(main) {
+  main.innerHTML = `
+    <section class="card">
+      <h2 class="sec-title">🎨 30초 초스피드 그림 대결</h2>
+      <p class="sec-sub">주제에 맞춰 그림을 그린 뒤 점수를 받고, 이미지를 저장해 단톡방에 올려 보세요!</p>
+      <div class="topic-bar">
+        <span class="topic-name">${TOPICS[state.topicIdx]}</span>
+        <span class="timer-pill" id="drawTimer">${state.timerSec}초</span>
+      </div>
+      <input type="text" class="name-input" placeholder="내 이름이나 닉네임 (예: 남호정)" value="${state.artistName.replace(/"/g, '&quot;')}" oninput="state.artistName=this.value">
+      <div class="canvas-wrap">
+        <canvas id="drawPad"></canvas>
+      </div>
+      <div class="toolbar">
+        <div class="color-dots">
+          ${COLORS.map(c => `
+            <button type="button" class="color-dot ${!state.eraser && state.color === c ? 'active' : ''}" style="background:${c};" onclick="pickColor('${c}')"></button>
+          `).join("")}
+          <button type="button" class="mini-btn" onclick="state.eraser=true; renderToolbarState();">🧽 지우개</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="mini-btn" onclick="nextTopic()">🔄 주제 바꾸기</button>
+          <button type="button" class="mini-btn" onclick="clearCanvas()">🗑️ 싹 지우기</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="secondary-btn" style="margin-top:0; flex:1;" onclick="toggleDrawTimer()">${state.timerOn ? "⏸ 타이머 멈춤" : "⏱️ 30초 시작"}</button>
+        <button type="button" class="primary-btn" style="flex:2;" onclick="judgeDrawing()">✨ 그림 심사 받기</button>
+      </div>
+      ${state.judgeResult ? `
+        <div class="judge-box">
+          <div style="font-weight:700; font-size:13.5px;">🏆 AI 송년 심사 결과</div>
+          <div class="judge-score">${state.judgeResult.score}점</div>
+          <div style="font-weight:800; margin:6px 0 4px;">${state.judgeResult.badge}</div>
+          <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;">${state.judgeResult.comment}</div>
+          <button type="button" class="primary-btn" onclick="downloadArtCard()">📥 내 그림 카드 저장해서 카톡 자랑하기</button>
+        </div>
+      ` : ""}
+    </section>
+  `;
+  setupCanvas();
+}
+
+let savedImageData = null;
+
+function setupCanvas() {
+  const canvas = document.getElementById("drawPad");
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * 2;
+  canvas.height = 300 * 2;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(2, 2);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, rect.width, 300);
+  if (savedImageData) {
+    const img = new Image();
+    img.onload = () => ctx.drawImage(img, 0, 0, rect.width, 300);
+    img.src = savedImageData;
+  }
+
+  let drawing = false;
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+  }
+  function start(e) {
+    e.preventDefault();
+    drawing = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = state.eraser ? "#FFFFFF" : state.color;
+    ctx.lineWidth = state.eraser ? 18 : 5;
+    state.strokes += 1;
+  }
+  function move(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  }
+  function end() {
+    if (!drawing) return;
+    drawing = false;
+    savedImageData = canvas.toDataURL("image/png");
+  }
+
+  canvas.addEventListener("mousedown", start);
+  canvas.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", end);
+  canvas.addEventListener("touchstart", start, { passive: false });
+  canvas.addEventListener("touchmove", move, { passive: false });
+  canvas.addEventListener("touchend", end);
+}
+
+function pickColor(c) {
+  state.color = c;
+  state.eraser = false;
+  document.querySelectorAll(".color-dot").forEach((el, idx) => {
+    el.classList.toggle("active", COLORS[idx] === c);
+  });
+}
+
+function renderToolbarState() {
+  document.querySelectorAll(".color-dot").forEach(el => el.classList.remove("active"));
+}
+
+function nextTopic() {
+  state.topicIdx = (state.topicIdx + 1) % TOPICS.length;
+  state.judgeResult = null;
+  clearCanvas();
+}
+
+function clearCanvas() {
+  savedImageData = null;
+  state.strokes = 0;
+  state.judgeResult = null;
+  render();
+}
+
+function toggleDrawTimer() {
+  if (state.timerOn) {
+    clearInterval(state.timerId);
+    state.timerOn = false;
+    render();
+    return;
+  }
+  if (state.timerSec <= 0) state.timerSec = 30;
+  state.timerOn = true;
+  state.timerId = setInterval(() => {
+    state.timerSec -= 1;
+    const el = document.getElementById("drawTimer");
+    if (el) el.textContent = state.timerSec + "초";
+    if (state.timerSec <= 0) {
+      clearInterval(state.timerId);
+      state.timerOn = false;
+      judgeDrawing();
+    }
+  }, 1000);
+  render();
+}
+
+function judgeDrawing() {
+  if (state.strokes < 2) {
+    state.judgeResult = {
+      score: 65,
+      badge: "✏️ 여백의 미 상!",
+      comment: "아직 선이 조금 부족해요! 몇 획만 더 그려서 다시 심사받아 보세요."
+    };
+    render();
+    return;
+  }
+  clearInterval(state.timerId);
+  state.timerOn = false;
+  const base = Math.min(99, 83 + (state.strokes % 14) + (state.timerSec > 10 ? 2 : 0));
+  const badges = [
+    ["🎨 피카소도 울고 갈 예술혼!", "과감한 터치와 생동감이 넘쳐요! 오늘 테이블 1등 후보입니다."],
+    ["💖 사랑스러움 최고점!", "보는 순간 미소가 지어지는 따뜻한 그림이에요!"],
+    ["✨ 대상 후보 감각파!", "주제의 핵심을 한눈에 딱 잡아내셨네요! 센스 만점!"]
+  ];
+  const pick = badges[state.strokes % badges.length];
+  state.judgeResult = { score: base, badge: pick[0], comment: pick[1] };
+  render();
+}
+
+function downloadArtCard() {
+  const srcCanvas = document.getElementById("drawPad");
+  if (!srcCanvas) return;
+  const out = document.createElement("canvas");
+  out.width = 900;
+  out.height = 760;
+  const ctx = out.getContext("2d");
+  ctx.fillStyle = "#FFF8F5";
+  ctx.fillRect(0, 0, 900, 760);
+  ctx.fillStyle = "#9F1239";
+  ctx.fillRect(0, 0, 900, 96);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 32px sans-serif";
+  ctx.fillText("2026 BPW 송년의 밤 · 그림 대결", 36, 60);
+
+  ctx.fillStyle = "#241418";
+  ctx.font = "bold 26px sans-serif";
+  const who = state.artistName.trim() ? `${state.artistName.trim()} 님의 작품` : "오늘의 참가작";
+  ctx.fillText(`${who}  |  ${TOPICS[state.topicIdx]}`, 36, 146);
+
+  ctx.strokeStyle = "#EADFD7";
+  ctx.lineWidth = 4;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(36, 170, 828, 460);
+  ctx.strokeRect(36, 170, 828, 460);
+  ctx.drawImage(srcCanvas, 36, 170, 828, 460);
+
+  ctx.fillStyle = "#9F1239";
+  ctx.font = "bold 40px sans-serif";
+  ctx.fillText(`${state.judgeResult.score}점  ${state.judgeResult.badge}`, 36, 696);
+
+  const a = document.createElement("a");
+  a.href = out.toDataURL("image/png");
+  a.download = "BPW_송년의밤_내그림.png";
+  a.click();
+}
+
+/* --- TAB 2: LUCKY DRAW --- */
+function renderLucky(main) {
+  main.innerHTML = `
+    <section class="card">
+      <h2 class="sec-title">🎰 행운권 번호 추첨기</h2>
+      <p class="sec-sub">사회자 화면에 띄워 두고 번호를 뽑아 보세요. 이미 뽑힌 번호는 중복되지 않아요.</p>
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <label style="font-weight:700; font-size:14px;">참석 인원(최대 번호):</label>
+        <input type="number" min="2" max="300" value="${state.maxPeople}" style="width:84px; padding:6px 10px; border-radius:10px; border:1.5px solid var(--border); font-weight:700;" onchange="state.maxPeople=Math.max(2, Number(this.value)||53)">
+        <span style="font-size:13px; color:var(--text-muted);">명</span>
+      </div>
+      <div class="draw-stage">
+        <div style="font-size:13px; font-weight:700; color:var(--text-muted);">오늘의 행운 번호</div>
+        <div class="draw-num" id="drawNum">${state.currentDraw}</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-top:6px;">남은 번호: ${state.maxPeople - state.drawn.length}개</div>
+      </div>
+      <button type="button" class="primary-btn" onclick="spinLucky()" ${state.rolling ? "disabled" : ""}>🎉 행운권 번호 뽑기!</button>
+      <button type="button" class="secondary-btn" onclick="state.drawn=[]; state.currentDraw='--'; render();">↺ 추첨 기록 초기화</button>
+      ${state.drawn.length ? `
+        <div style="margin-top:14px;">
+          <div style="font-weight:700; font-size:13.5px;">지금까지 뽑힌 번호 (${state.drawn.length}명)</div>
+          <div class="history-chips">
+            ${state.drawn.map(n => `<span class="num-chip">${n}번</span>`).join("")}
+          </div>
+        </div>
+      ` : ""}
+    </section>
+  `;
+}
+
+function spinLucky() {
+  const pool = [];
+  for (let i = 1; i <= state.maxPeople; i++) {
+    if (!state.drawn.includes(i)) pool.push(i);
+  }
+  if (!pool.length) return;
+  state.rolling = true;
+  let ticks = 0;
+  const iv = setInterval(() => {
+    ticks++;
+    const el = document.getElementById("drawNum");
+    if (el) el.textContent = pool[Math.floor(Math.random() * pool.length)] + "번";
+    if (ticks >= 16) {
+      clearInterval(iv);
+      const win = pool[Math.floor(Math.random() * pool.length)];
+      state.drawn.push(win);
+      state.currentDraw = win + "번";
+      state.rolling = false;
+      render();
+    }
+  }, 60);
+}
+
+/* --- TAB 3: QUIZ --- */
+function renderQuiz(main) {
+  if (state.qDone) {
+    main.innerHTML = `
+      <section class="card" style="text-align:center;">
+        <h2 class="sec-title">🏆 송년 퀴즈 완료!</h2>
+        <div class="judge-box">
+          <div class="judge-score">${state.qScore} / ${QUIZ_DATA.length}</div>
+          <div style="font-weight:700; margin-top:8px;">2026 BPW 송년의 밤 즐거운 시간 되세요! 🎉</div>
+        </div>
+        <button type="button" class="primary-btn" style="margin-top:14px;" onclick="state.qIdx=0; state.qPicked=null; state.qScore=0; state.qDone=false; render();">↺ 퀴즈 다시 풀기</button>
+      </section>
+    `;
+    return;
+  }
+
+  const item = QUIZ_DATA[state.qIdx];
+  main.innerHTML = `
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-weight:800; color:var(--accent);">문제 ${state.qIdx + 1} / ${QUIZ_DATA.length}</span>
+        <span style="font-weight:700; font-size:13px; color:var(--text-muted);">현재 ${state.qScore}점</span>
+      </div>
+      <div style="font-size:17px; font-weight:800; margin-bottom:14px;">${item.q}</div>
+      ${item.opts.map((opt, idx) => {
+        let cls = "quiz-opt";
+        if (state.qPicked !== null) {
+          if (idx === item.ans) cls += " correct";
+          else if (idx === state.qPicked) cls += " wrong";
+        }
+        return `<button type="button" class="${cls}" ${state.qPicked !== null ? "disabled" : ""} onclick="pickQuiz(${idx})">${opt}</button>`;
+      }).join("")}
+      ${state.qPicked !== null ? `
+        <div style="background:var(--surface-2); border-radius:12px; padding:12px; margin-top:8px; font-size:13.5px;">
+          <strong>${state.qPicked === item.ans ? "⭕ 정답입니다!" : "❌ 아쉽지만 오답이에요!"}</strong><br>${item.exp}
+        </div>
+        <button type="button" class="primary-btn" style="margin-top:10px;" onclick="nextQuiz()">${state.qIdx + 1 < QUIZ_DATA.length ? "다음 문제 →" : "결과 보기 🏆"}</button>
+      ` : ""}
+    </section>
+  `;
+}
+
+function pickQuiz(idx) {
+  state.qPicked = idx;
+  if (idx === QUIZ_DATA[state.qIdx].ans) state.qScore += 1;
+  render();
+}
+
+function nextQuiz() {
+  if (state.qIdx + 1 < QUIZ_DATA.length) {
+    state.qIdx += 1;
+    state.qPicked = null;
+  } else {
+    state.qDone = true;
+  }
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
